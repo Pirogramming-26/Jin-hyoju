@@ -1,0 +1,356 @@
+body {
+    background-color: black;
+    color: white;
+    font-family: "Nexon", -apple-system, BlinkMacSystemFont,
+        system-ui, Roboto, "Helvetica Neue", "Segoe UI",
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        sans-serif;
+    
+}
+
+
+header {
+    background: linear-gradient(to bottom, black 60%, transparent);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 100;
+    font-size: 1.2rem;
+    font-weight: 300;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1120px;
+    margin: 0 auto;
+    transition: transform 0.3s ;
+    
+
+}
+header .active{
+    color: #0bec12;
+}
+header img {
+    width: 70px;
+}
+
+header .right {
+    display: flex;
+    gap: 24px;
+    
+}
+
+header .mobile{
+    display: none;
+
+}
+header .right a:hover{
+    transform: translateY(-2px);
+}
+main{
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 100px 20px 0;
+}
+main .th{
+    font-size: 1.6rem;
+    display: flex;
+    justify-content: space-between;
+}
+main .th a{
+    font-size: 1.2rem;
+}
+main .project img{
+    width: 150px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+.project>div:hover img{
+    transform: scale(1.1);
+}
+main .project{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 20px;
+    padding-bottom: 60px;
+    
+}
+main .project > div{
+    background-color: #333;
+    display: flex;
+    border-radius: 10px;
+    padding: 16px;
+    gap: 16px;
+    flex-wrap: nowrap;
+    position: relative;
+    transition: transform 0.3s;
+
+}
+
+.project > div:hover{
+    transform: translateY(-2px)
+}
+main .project > div h2{
+    font-size: 25px;
+    font-weight: 300;
+}
+main .project > div p{
+    color: gray;
+}
+main .project > div .info{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.member {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.member span {
+    background-color: #999;
+    color: black;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.member .pm{
+    background-color: #2485a5;
+    color: white;
+}
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-left: auto;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    
+}
+
+.hamburger span{
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: gray;
+    transition: transform 0.3s;
+}
+
+.project>div:hover .hamburger span:nth-child(1){
+    transform: scaleX(0.5);
+    transform-origin: left;
+}
+.project>div:hover .hamburger span:nth-child(3){
+    transform: scaleX(0.5);
+    transform-origin: right;
+}
+
+footer {
+    background-color: #333;
+    
+    
+}
+
+footer .footer-content{
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    padding: 40px 20px;
+
+}
+.sns{
+    display: flex;
+    gap: 10px;
+}
+.email a {
+    display: flex;
+    gap: 5px;
+}
+
+.footer-content .left{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.footer-content .right ul{
+    display: flex;
+    
+}
+footer .right li {
+    padding: 0 15px;
+    border-right: 1px solid gray;
+}
+
+footer .right li:last-child {
+    border-right: none;
+}
+
+.copyright {
+    background-color: #222;
+    color: #ccc;
+    text-align: center;
+    padding: 15px 0;
+    
+}
+
+.footer-content{
+    width: 100%;
+    margin: 0 auto;
+    max-width: 1120px;
+    padding: 20px;
+}
+
+
+
+footer img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+footer a {
+    transition: transform 0.3s;
+}
+
+footer a:hover {
+    transform: translateY(-2px);
+}
+
+footer .right li a {
+    display: inline-block;
+}
+
+@media (max-width: 768px) {
+    .project > div {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    header .right {
+        display: none;
+    }
+    header .mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .member {
+    justify-content: center;
+}
+    .footer-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-content .right ul {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+footer .right {
+    display: none;
+}
+
+.footer-content .left {
+    align-items: flex-start;
+}
+}
+
+header .mobile span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background-color: white;
+}
+header .mobile span:nth-child(1) {
+    transform: scaleX(0.5);
+    transform-origin: left;
+}
+
+header .mobile span:nth-child(3) {
+    transform: scaleX(0.7);
+    transform-origin: left;
+}
+
+
+/* 인터뷰 영역 메인 부분*/
+.interview {
+    
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    transition: transform 0.3s;
+    margin-bottom: 60px;
+}
+.person {
+    background-color: #333;
+    border-radius: 10px;
+    padding: 16px;
+    position: relative;
+    transition: transform 0.3s;
+}
+.person:hover{
+    transform: translateY(-2px);
+}
+.person:hover .hamburger span:nth-child(1) {
+    transform: scaleX(0.5);
+    transform-origin: left;
+}
+
+.person:hover .hamburger span:nth-child(3) {
+    transform: scaleX(0.5);
+    transform-origin: right;
+}
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.person:hover .profile img {
+    transform: scale(1.05);
+}
+
+.person .info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+.info .major{
+    background-color: #2485a5;
+    padding: 3px 7px;
+    border-radius: 5px;
+}
+.info .non-major{
+    background-color: #bf380f;
+    padding: 3px 7px;
+    border-radius: 5px;
+}
+
+
+@media (max-width: 1000px) {
+    .interview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .interview {
+        grid-template-columns: 1fr;
+    }
+}
