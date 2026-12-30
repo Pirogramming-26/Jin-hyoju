@@ -3,6 +3,13 @@ from .models import Review, Director
 def review_list(request):
     reviews = Review.objects.all()
 
+    reviews = Review.objects.all()
+
+    search = request.GET.get('search', '')
+
+    if search:
+        reviews = reviews.filter(title__contains=search)
+
     sort = request.GET.get('sort', 'title')
     genre = request.GET.get('genre', '')
 
@@ -20,7 +27,8 @@ def review_list(request):
     'reviews': reviews,
     'genres': Review.GENRE_CHOICES,
     'sort': sort,
-    'genre': genre
+    'genre': genre,
+    'search': search,
     }
 
     return render(request, 'reviews/review_list.html', context)
