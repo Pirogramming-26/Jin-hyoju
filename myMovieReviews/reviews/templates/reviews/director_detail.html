@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ director.name }}</title>
+</head>
+<body>
+    <h1>
+        <a href="{% url 'review_list' %}">myMovieReviews</a>
+    </h1>
+
+    <h2>{{ director.name }}</h2>
+
+    {% for review in reviews %}
+        <p>
+            <a href="{% url 'review_detail' review.pk %}">
+                {{ review.title }}
+            </a>
+        </p>
+    {% endfor %}
+</body>
+</html>
