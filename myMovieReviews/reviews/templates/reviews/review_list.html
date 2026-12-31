@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>myMovieReviews</title>
+    <link rel="stylesheet" href="{% static 'reviews/style.css' %}">
+    
+</head>
+<body>
+    <h1><a href="{% url 'review_list' %}">myMovieReviews</a></h1>
+    <form method="get">
+    <select name="sort">
+        <option value="title" {% if sort == 'title' %}selected{% endif %}>
+            제목순
+        </option>
+        <option value="rating" {% if sort == 'rating' %}selected{% endif %}>
+            별점순
+        </option>
+        <option value="runtime" {% if sort == 'runtime' %}selected{% endif %}>
+            러닝타임순
+        </option>
+    </select>
+
+    <select name="genre">
+        <option value="">전체 장르</option>
+        {% for value, label in genres %}
+            <option value="{{ value }}" {% if genre == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">적용</button>
+    <input type="text" name="search" 
+       placeholder="영화 제목 검색" value="{{ search }}">
+    <button type="submit">검색</button>
+</form> 
+    {% for review in reviews %}
+        <div class="movie">
+            <h2>
+                <a href="{% url 'review_detail' review.pk %}"> {{ review.title }}</a>
+            </h2>
+            <p>개봉 연도: {{ review.year }}</p>
+            <p>장르: {{ review.genre }}</p>
+            <p>별점: {{ review.rating }}</p>
+        </div>
+    {% endfor %}
+    
+</body>
+</html>
