@@ -1,0 +1,396 @@
+/* 공통 설정 */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: white;
+    color: #222;
+    font-family: Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+a:hover {
+    color: #ff4081;
+}
+
+button {
+    cursor: pointer;
+    font-size: 14px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+
+/* 네비게이션 */
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 5%;
+    gap: 15px;
+    border-bottom: 2px solid #ff4081;
+    flex-wrap: wrap;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:first-child {
+    font-size: 19px;
+    color: #ff4081;
+}
+
+nav button {
+    background-color: white;
+    color: #ff4081;
+    border: 1px solid #ff4081;
+    border-radius: 5px;
+    padding: 8px 15px;
+}
+
+
+/* 본문 */
+
+main {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #ff4081;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+
+/* 공통 버튼 */
+
+button {
+    background-color: #ff4081;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 9px 16px;
+}
+
+button:hover {
+    background-color: #e83270;
+}
+
+
+/* 정렬 */
+
+form[method="GET"] {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+select {
+    padding: 9px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: white;
+}
+
+
+/* 아이디어 목록 */
+
+.idea_list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.idea_card {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: white;
+    transition: 0.2s;
+}
+
+.idea_card:hover {
+    transform: translateY(-3px);
+    border-color: #ff4081;
+}
+
+.idea_card h2 {
+    padding-bottom: 12px;
+    border-bottom: 2px solid #ff4081;
+}
+
+.idea_card p {
+    font-size: 14px;
+}
+
+.thumbnail {
+    position: relative;
+}
+
+.idea_card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+
+/* 찜하기 버튼 */
+
+.star_btn {
+    background-color: white;
+    color: #ff4081;
+    font-size: 24px;
+    padding: 3px 8px;
+    border-radius: 5px;
+}
+
+.thumbnail .star_btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+}
+
+.star_btn:hover {
+    background-color: #ffe4ee;
+}
+
+
+/* 관심도 버튼 */
+
+.interest {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    flex-wrap: wrap;
+}
+
+.interest button {
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    background-color: #fff0f5;
+    color: #ff4081;
+}
+
+.interest button:hover {
+    background-color: #ff4081;
+    color: white;
+}
+
+
+/* 아이디어 상세 페이지 */
+
+.idea_detail {
+    display: flex;
+    gap: 35px;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    align-items: flex-start;
+}
+
+.idea_detail img {
+    width: 280px;
+    max-width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.idea_info {
+    flex: 1;
+}
+
+.idea_info h2 {
+    font-size: 26px;
+    margin-top: 0;
+}
+
+.idea_detail a {
+    color: #ff4081;
+}
+
+
+/* 개발툴 목록 */
+
+.devtool_list {
+    border-top: 2px solid #ff4081;
+}
+
+.devtool_card {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 3fr;
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.devtool_card:hover {
+    background-color: #fff5f8;
+}
+
+.devtool_card h2 {
+    color: #ff4081;
+    margin: 0;
+}
+
+.devtool_card p {
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* 개발툴 상세 페이지 */
+
+.devtool_detail {
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.devtool_detail h2 {
+    font-size: 28px;
+}
+
+.devtool_detail h3 {
+    color: #ff4081;
+}
+
+.devtool_detail li {
+    margin-bottom: 10px;
+}
+
+
+/* 등록, 수정, 로그인, 회원가입 폼 */
+
+main > form[method="POST" i] {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+input,
+textarea,
+main form[method="POST" i] select {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 12px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #ff4081;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+main form[method="POST" i] button {
+    display: block;
+    margin: 20px auto 0;
+    min-width: 110px;
+}
+
+.helptext,
+form ul {
+    font-size: 12px;
+    color: #888;
+}
+
+.errorlist {
+    color: #e53935;
+}
+
+
+/* 상세 페이지 하단 버튼 */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.buttons a {
+    padding: 10px 22px;
+    border: 1px solid #ff4081;
+    border-radius: 5px;
+    color: #ff4081;
+}
+
+.buttons a:hover {
+    background-color: #ff4081;
+    color: white;
+}
+
+
+/* 반응형 */
+
+@media (max-width: 900px) {
+    .idea_list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .devtool_card {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 500px) {
+    .idea_list {
+        grid-template-columns: 1fr;
+    }
+
+    .idea_detail {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}

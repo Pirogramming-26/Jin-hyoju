@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h1>Idea Detail</h1>
+
+{% csrf_token %}
+
+<div class="idea_detail">
+
+    {% if idea.image %}
+        <img src="{{ idea.image.url }}" width="250" alt="아이디어 이미지">
+    {% endif %}
+
+    <div class="idea_info">
+        <h2>{{ idea.title }}</h2>
+
+        <button type="button" class="star_btn"
+                data-url="{% url 'idea-star' idea.pk %}">
+            {% if starred %}
+                ★
+            {% else %}
+                ☆
+            {% endif %}
+        </button>
+
+        <div class="interest">
+            <span>아이디어 관심도:</span>
+
+            <button type="button" class="plus_btn"
+                    data-url="{% url 'idea-interest' idea.pk %}"
+                    data-action="plus">+</button>
+
+            <span class="interest_num">{{ idea.interest }}</span>
+
+            <button type="button" class="minus_btn"
+                    data-url="{% url 'idea-interest' idea.pk %}"
+                    data-action="minus">-</button>
+        </div>
+
+        <p>예상 개발툴:
+            {% if idea.devtool %}
+                <a href="{% url 'devtool-detail' idea.devtool.pk %}">
+                    {{ idea.devtool.name }}
+                </a>
+            {% else %}
+                미지정
+            {% endif %}
+        </p>
+
+        <p>아이디어 설명: {{ idea.content }}</p>
+    </div>
+
+</div>
+
+<div class="buttons">
+    <a href="{% url 'idea-delete' idea.pk %}">삭제</a>
+    <a href="{% url 'idea-list' %}">목록</a>
+    <a href="{% url 'idea-update' idea.pk %}">수정</a>
+</div>
+
+<script src="{% static 'idea/idea.js' %}"></script>
+
+{% endblock %}
