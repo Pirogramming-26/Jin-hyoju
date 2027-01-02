@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if idea %}
+    <h1>Idea Detail Update</h1>
+{% else %}
+    <h1>Idea Register</h1>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <p>
+        <label>아이디어명:</label>
+        <input type="text" name="title"
+               value="{{ idea.title }}" required>
+    </p>
+
+    <p>
+        <label>Image:</label>
+
+        {% if idea.image %}
+            <a href="{{ idea.image.url }}">{{ idea.image.name }}</a>
+        {% endif %}
+
+        <input type="file" name="image" accept="image/*"
+               {% if not idea %}required{% endif %}>
+    </p>
+
+    <p>
+        <label>아이디어 설명:</label>
+        <textarea name="content" required>{{ idea.content }}</textarea>
+    </p>
+
+    <p>
+        <label>아이디어 관심도:</label>
+        <input type="number" name="interest"
+               value="{{ idea.interest|default_if_none:'0'|default:'0' }}" required>
+    </p>
+
+    <p>
+        <label>예상 개발툴:</label>
+
+        <select name="devtool" required>
+            <option value="">---------</option>
+
+            {% for devtool in devtools %}
+                <option value="{{ devtool.pk }}"
+                    {% if idea.devtool_id == devtool.pk %}selected{% endif %}>
+                    {{ devtool.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <button type="submit">SUBMIT</button>
+</form>
+
+<a href="{% url 'idea-list' %}">목록</a>
+
+{% endblock %}

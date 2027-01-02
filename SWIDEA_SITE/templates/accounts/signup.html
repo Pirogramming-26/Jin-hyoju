@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Sign Up</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">SIGN UP</button>
+</form>
+
+<p>
+    이미 회원이신가요?
+    <a href="{% url 'login' %}">로그인</a>
+</p>
+
+{% endblock %}

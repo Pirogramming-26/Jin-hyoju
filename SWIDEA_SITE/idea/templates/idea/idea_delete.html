@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Idea Delete</h1>
+
+<p>{{ idea.title }}을(를) 삭제하시겠습니까?</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">삭제</button>
+</form>
+
+<a href="{% url 'idea-detail' idea.pk %}">취소</a>
+
+{% endblock %}
